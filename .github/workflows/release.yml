@@ -66,12 +66,12 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install Android SDK 34, Build-Tools 34.0.0 & NDK 26.3.11579264
+      - name: Install Android SDK 35, Build-Tools 35.0.0 & NDK 26.3.11579264
         run: |
           set -euo pipefail
           SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
           yes | "${SDKMANAGER}" --licenses >/dev/null || true
-          "${SDKMANAGER}" "platforms;android-34" "build-tools;34.0.0" "ndk;26.3.11579264"
+          "${SDKMANAGER}" "platforms;android-35" "build-tools;35.0.0" "ndk;26.3.11579264"
 
       - name: Set up Rust toolchain & Android targets
         uses: dtolnay/rust-toolchain@stable
@@ -206,7 +206,7 @@ jobs:
             -PappVersionCode="${{ steps.meta.outputs.version_code }}" \
             -PappVersionName="${{ steps.meta.outputs.version_name }}")
 
-          BT="${ANDROID_HOME}/build-tools/34.0.0"
+          BT="${ANDROID_HOME}/build-tools/35.0.0"
           RAW="android/app/build/outputs/apk/arm64/release/app-arm64-release-unsigned.apk"
           [[ -f "$RAW" ]] || RAW="android/app/build/outputs/apk/arm64/release/app-arm64-release.apk"
 
@@ -232,7 +232,7 @@ jobs:
             -PappVersionCode="${{ steps.meta.outputs.version_code }}" \
             -PappVersionName="${{ steps.meta.outputs.version_name }}")
 
-          BT="${ANDROID_HOME}/build-tools/34.0.0"
+          BT="${ANDROID_HOME}/build-tools/35.0.0"
           RAW="android/app/build/outputs/apk/bluestacks/release/app-bluestacks-release-unsigned.apk"
           [[ -f "$RAW" ]] || RAW="android/app/build/outputs/apk/bluestacks/release/app-bluestacks-release.apk"
 

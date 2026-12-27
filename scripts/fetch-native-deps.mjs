@@ -90,7 +90,7 @@ const ABI_SPECS = {
     goToolArch: 'android_amd64',
     jniDir: 'android/app/src/bluestacks/jniLibs/x86_64',
     agyManifest:
-      'https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/linux_amd64_musl.json',
+      'https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/linux_amd64.json',
   },
 };
 
